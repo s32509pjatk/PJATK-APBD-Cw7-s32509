@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Projekt07.DTOs;
-using Projekt07.Services; // Katalog z Twoją warstwą logiki biznesowej
+using Projekt07.Services; 
 
 namespace Projekt07.Controllers;
 
@@ -8,8 +8,7 @@ namespace Projekt07.Controllers;
 [Route("api/[controller]")]
 public class PcsController : ControllerBase
 {
-    private readonly IPcsService _pcsService; // Wstrzyknięty serwis zamiast bezpośredniego DbContextu
-
+    private readonly IPcsService _pcsService; 
     public PcsController(IPcsService pcsService)
     {
         _pcsService = pcsService;
@@ -25,7 +24,7 @@ public class PcsController : ControllerBase
     [HttpGet("{id:int}/components")]
     public async Task<ActionResult<PcDetailsDto>> GetPcComponents(int id)
     {
-        // Tylko jedno zapytanie eliminujące problem podwójnego uderzania do bazy danych
+       
         var pcDetails = await _pcsService.GetPcDetailsAsync(id);
         if (pcDetails == null)
         {
@@ -51,7 +50,7 @@ public class PcsController : ControllerBase
             return NotFound(new { Message = $"Komputer o Id {id} nie istnieje." });
         }
 
-        // Zmiana z NoContent() na Ok() zgodnie z wymaganiem "200 OK - modyfikacja danych"
+
         return Ok(); 
     }
 
@@ -63,8 +62,7 @@ public class PcsController : ControllerBase
         {
             return NotFound(new { Message = $"Komputer o Id {id} nie istnieje." });
         }
-
-        // Zostaje NoContent() zgodnie z wymaganiem "204 No Content - usunięcie danych"
+        
         return NoContent(); 
     }
 }
