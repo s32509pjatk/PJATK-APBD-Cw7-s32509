@@ -1,0 +1,6 @@
+@Projekt07_HostAddress = http://localhost:5181
+
+GET {{Projekt07_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
